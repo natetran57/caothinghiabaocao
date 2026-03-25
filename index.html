@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinh tế Australia — Báo cáo Phát triển</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #00008B;
+    --red:  #CC0001;
+    --white: #FFFFFF;
+    --gold: #FFCC00;
+    --navy-dark: #000066;
+    --navy-mid: #00004D;
+    --light-bg: #EEF2FF;
+    --text: #0A0A2E;
+    --muted: #5A6A8A;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit',sans-serif; background:var(--light-bg); color:var(--text); overflow-x:hidden; }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; background:var(--navy-dark);
+    display:flex; flex-direction:column; justify-content:center;
+    align-items:center; text-align:center;
+    position:relative; overflow:hidden; padding:60px 24px;
+  }
+  .stars { position:absolute; inset:0; pointer-events:none; }
+  .star {
+    position:absolute; color:var(--gold); font-size:22px;
+    animation:twinkle 2.5s ease-in-out infinite;
+  }
+  .star:nth-child(1){ top:14%; left:11%; font-size:28px; animation-delay:0s }
+  .star:nth-child(2){ top:27%; left:8%;  animation-delay:.4s }
+  .star:nth-child(3){ top:20%; left:19%; font-size:18px; animation-delay:.8s }
+  .star:nth-child(4){ top:34%; left:14%; font-size:26px; animation-delay:.2s }
+  .star:nth-child(5){ top:41%; left:6%;  font-size:14px; animation-delay:1s }
+  .star:nth-child(6){ top:8%;  left:76%; font-size:16px; animation-delay:.6s }
+  .star:nth-child(7){ top:18%; left:88%; font-size:12px; animation-delay:1.2s }
+  .star:nth-child(8){ top:70%; left:82%; font-size:14px; animation-delay:.3s }
+  .star:nth-child(9){ top:84%; left:91%; font-size:10px; animation-delay:.9s }
+  .star:nth-child(10){ top:60%; left:4%; font-size:10px; animation-delay:1.5s }
+  @keyframes twinkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.25;transform:scale(.75)} }
+
+  .kanga {
+    position:absolute; bottom:0; right:30px;
+    opacity:.06; pointer-events:none;
+  }
+
+  .hero-flag { font-size:76px; margin-bottom:18px; position:relative; z-index:1; animation:floatY 3s ease-in-out infinite; }
+  @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  .hero-badge { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; position:relative; z-index:1; }
+
+  .hero h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(38px,7vw,88px); font-weight:700;
+    color:var(--white); line-height:1.05;
+    position:relative; z-index:1; margin-bottom:10px;
+  }
+  .hero h1 em { color:var(--gold); font-style:italic; }
+  .hero-sub { color:rgba(255,255,255,.45); font-size:14px; letter-spacing:1px; font-weight:300; margin-bottom:52px; position:relative; z-index:1; }
+
+  .hero-kpis { display:flex; gap:46px; position:relative; z-index:1; flex-wrap:wrap; justify-content:center; }
+  .kpi { text-align:center; opacity:0; animation:fadeUp .8s forwards; }
+  .kpi:nth-child(1){animation-delay:.3s} .kpi:nth-child(2){animation-delay:.5s} .kpi:nth-child(3){animation-delay:.7s}
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  .kpi-val { font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:700; color:var(--gold); display:block; }
+  .kpi-lbl { font-size:10px; color:rgba(255,255,255,.35); text-transform:uppercase; letter-spacing:2px; margin-top:4px; display:block; }
+
+  .hero-stripe { position:absolute; bottom:0; left:0; right:0; height:7px; background:linear-gradient(90deg,var(--navy-dark),var(--red) 40%,var(--white) 50%,var(--red) 60%,var(--navy-dark)); }
+  .scroll-cue { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.2); font-size:10px; letter-spacing:3px; text-transform:uppercase; animation:pulse 2s ease-in-out infinite; z-index:1; }
+  @keyframes pulse{ 0%,100%{opacity:.2} 50%{opacity:.7} }
+
+  /* NAV */
+  .nav { background:var(--navy-mid); position:sticky; top:0; z-index:100; border-bottom:3px solid var(--red); }
+  .nav-inner { display:flex; overflow-x:auto; scrollbar-width:none; }
+  .nav-inner::-webkit-scrollbar{ display:none; }
+  .nav-a { padding:13px 20px; font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.4); white-space:nowrap; text-decoration:none; display:block; border-bottom:3px solid transparent; margin-bottom:-3px; transition:all .2s; }
+  .nav-a:hover { color:var(--gold); border-bottom-color:var(--gold); }
+
+  /* LAYOUT */
+  .page { max-width:1080px; margin:0 auto; padding:90px 32px; }
+  .sec-label { font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--red); margin-bottom:10px; display:block; }
+  .sec-title { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,4vw,42px); font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:38px; }
+  .divider { height:1px; background:linear-gradient(90deg,var(--red),var(--navy),transparent); margin:0 32px; opacity:.2; }
+
+  /* CARDS */
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin:28px 0; }
+  .card { background:var(--navy-mid); border-radius:12px; padding:26px 22px; position:relative; overflow:hidden; }
+  .card::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--red),var(--gold)); }
+  .card-val { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:700; color:var(--gold); line-height:1; margin-bottom:8px; }
+  .card-lbl { font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:1.5px; line-height:1.5; }
+
+  /* INSIGHT */
+  .insight { background:white; border-left:4px solid var(--red); border-radius:0 10px 10px 0; padding:20px 24px; margin:26px 0; box-shadow:0 4px 18px rgba(0,0,139,.07); }
+  .insight-tag { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-bottom:8px; display:block; }
+  .insight p { font-size:14px; line-height:1.75; color:var(--text); }
+  .insight strong { color:var(--navy); }
+
+  /* TABLE */
+  .dtable { width:100%; border-collapse:collapse; background:white; border-radius:12px; overflow:hidden; margin:26px 0; box-shadow:0 4px 18px rgba(0,0,139,.07); }
+  .dtable thead tr { background:var(--navy); }
+  .dtable thead th { color:var(--gold); font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:14px 16px; text-align:left; }
+  .dtable tbody tr { border-bottom:1px solid rgba(0,0,0,.05); transition:background .2s; }
+  .dtable tbody tr:hover { background:rgba(0,0,139,.04); }
+  .dtable tbody tr:last-child { border:none; }
+  .dtable td { padding:12px 16px; font-size:13px; color:var(--text); }
+  .dtable td:first-child { font-weight:500; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:500; }
+  .b-green{ background:rgba(34,197,94,.12); color:#15803d; }
+  .b-yellow{ background:rgba(234,179,8,.12); color:#a16207; }
+  .b-red{ background:rgba(204,0,1,.1); color:#990001; }
+
+  /* BAR CHART */
+  .barchart { margin:26px 0; }
+  .barchart-title { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .bar-row { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .bar-name { font-size:13px; font-weight:500; width:165px; flex-shrink:0; }
+  .bar-track { flex:1; height:10px; background:rgba(0,0,139,.1); border-radius:10px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:10px; width:0; background:linear-gradient(90deg,var(--navy),var(--red)); transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+  .bar-fill.gold { background:linear-gradient(90deg,var(--gold),#c8a000); }
+  .bar-num { font-size:13px; font-weight:600; color:var(--navy); width:50px; text-align:right; flex-shrink:0; }
+
+  /* GROWTH CHART */
+  .gchart { background:white; border-radius:14px; padding:28px; margin:26px 0; box-shadow:0 4px 18px rgba(0,0,139,.07); }
+  .gchart-title { font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:22px; }
+  .gbars { display:flex; align-items:flex-end; gap:14px; height:155px; }
+  .gbar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .gbar-val { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+  .gbar { width:100%; border-radius:6px 6px 0 0; min-height:4px; height:0; transition:height 1.2s cubic-bezier(.4,0,.2,1); }
+  .gbar.navy { background:linear-gradient(180deg,var(--navy),var(--navy-mid)); }
+  .gbar.red  { background:linear-gradient(180deg,var(--red),#8B0000); }
+  .gbar.dash { background:rgba(0,0,139,.25); border:2px dashed var(--navy); }
+  .gbar-yr   { font-size:10px; color:var(--muted); margin-top:7px; text-transform:uppercase; letter-spacing:1px; text-align:center; }
+
+  /* SECTORS */
+  .sector-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:26px 0; }
+  .sector-card { background:white; border-radius:12px; padding:24px; box-shadow:0 4px 18px rgba(0,0,139,.07); position:relative; overflow:hidden; }
+  .sector-pct { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:700; line-height:1; margin-bottom:6px; }
+  .sector-name { font-size:14px; font-weight:600; color:var(--text); margin-bottom:5px; }
+  .sector-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+  .sector-bg { position:absolute; right:-8px; bottom:-8px; font-family:'Cormorant Garamond',serif; font-size:76px; font-weight:700; opacity:.04; color:var(--navy); pointer-events:none; }
+
+  /* TWO COL */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:26px 0; }
+  .col-card { background:white; border-radius:12px; padding:24px; box-shadow:0 4px 18px rgba(0,0,139,.07); }
+  .col-title { font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .col-card ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .col-card li { font-size:13px; line-height:1.6; color:var(--text); padding-left:18px; position:relative; }
+  .col-card li::before { content:'→'; position:absolute; left:0; color:var(--red); font-weight:700; }
+
+  /* MAP */
+  .map-box { background:var(--navy); border-radius:14px; padding:32px; margin:26px 0; text-align:center; position:relative; overflow:hidden; min-height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .map-svg { width:300px; max-width:100%; }
+  .map-tag { position:absolute; font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; background:rgba(0,0,0,.5); color:var(--gold); padding:4px 10px; border-radius:20px; border:1px solid rgba(255,204,0,.3); }
+
+  /* CONCLUSION */
+  .conclusion { background:var(--navy-mid); padding:90px 32px; text-align:center; }
+  .conclusion h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,4vw,46px); font-weight:700; color:var(--white); margin-bottom:42px; }
+  .conclusion h2 em { color:var(--gold); font-style:italic; }
+  .conc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:14px; max-width:840px; margin:0 auto 48px; }
+  .conc-item { background:rgba(255,255,255,.05); border:1px solid rgba(255,204,0,.18); border-radius:12px; padding:20px 12px; }
+  .conc-icon { font-size:26px; margin-bottom:10px; display:block; }
+  .conc-val { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; color:var(--gold); display:block; margin-bottom:5px; }
+  .conc-lbl { font-size:10px; color:rgba(255,255,255,.35); text-transform:uppercase; letter-spacing:1.5px; line-height:1.4; }
+  .flag-stripe { height:10px; background:repeating-linear-gradient(90deg,var(--navy) 0%,var(--navy) 33%,var(--red) 33%,var(--red) 66%,var(--white) 66%,var(--white) 100%); opacity:.5; }
+  .footer-note { font-size:11px; color:rgba(255,255,255,.2); letter-spacing:1px; margin-top:10px; }
+
+  /* SCROLL REVEAL */
+  .section { opacity:0; transform:translateY(26px); transition:opacity .7s ease,transform .7s ease; }
+  .section.visible { opacity:1; transform:translateY(0); }
+
+  @media(max-width:680px){
+    .page{ padding:60px 16px; }
+    .sector-grid,.two-col{ grid-template-columns:1fr; }
+    .card-grid{ grid-template-columns:1fr 1fr; }
+    .hero-kpis{ gap:24px; }
+    .conclusion{ padding:60px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars">
+    <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    <span class="star">★</span><span class="star">★</span><span class="star">✦</span>
+    <span class="star">✦</span><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span>
+  </div>
+
+  <!-- Kangaroo SVG silhouette -->
+  <div class="kanga">
+    <svg width="280" height="280" viewBox="0 0 200 200" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="110" cy="132" rx="40" ry="22"/>
+      <ellipse cx="130" cy="110" rx="22" ry="14" transform="rotate(-20 130 110)"/>
+      <ellipse cx="148" cy="94" rx="12" ry="16" transform="rotate(-10 148 94)"/>
+      <circle cx="158" cy="79" r="12"/>
+      <ellipse cx="163" cy="68" rx="5" ry="10" transform="rotate(20 163 68)"/>
+      <ellipse cx="100" cy="150" rx="8" ry="24" transform="rotate(-10 100 150)"/>
+      <ellipse cx="122" cy="152" rx="7" ry="22" transform="rotate(5 122 152)"/>
+      <ellipse cx="82" cy="140" rx="6" ry="18" transform="rotate(-30 82 140)"/>
+      <ellipse cx="88" cy="115" rx="5" ry="14" transform="rotate(-50 88 115)"/>
+    </svg>
+  </div>
+
+  <div class="hero-flag">🇦🇺</div>
+  <span class="hero-badge">Báo cáo Kinh tế · 2024–2025</span>
+  <h1>Tình hình Phát triển<br><em>Kinh tế Australia</em></h1>
+  <p class="hero-sub">Phân tích chuyên sâu · IMF / World Bank / RBA</p>
+
+  <div class="hero-kpis">
+    <div class="kpi"><span class="kpi-val">$1.75T</span><span class="kpi-lbl">GDP 2024</span></div>
+    <div class="kpi"><span class="kpi-val">$65.5K</span><span class="kpi-lbl">GDP / người</span></div>
+    <div class="kpi"><span class="kpi-val">Top 15</span><span class="kpi-lbl">Thế giới · G20</span></div>
+  </div>
+  <div class="hero-stripe"></div>
+  <div class="scroll-cue">↓ Cuộn xuống</div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#s1" class="nav-a">01 · Điều kiện</a>
+    <a href="#s2" class="nav-a">02 · Quy mô GDP</a>
+    <a href="#s3" class="nav-a">03 · Tăng trưởng</a>
+    <a href="#s4" class="nav-a">04 · Cơ cấu KT</a>
+    <a href="#s5" class="nav-a">05 · Phân bố</a>
+    <a href="#s6" class="nav-a">Kết luận</a>
+  </div>
+</nav>
+
+<div class="divider"></div>
+
+<!-- S1 -->
+<div class="page section" id="s1">
+  <span class="sec-label">Nền tảng phát triển</span>
+  <h2 class="sec-title">Điều kiện Phát triển Kinh tế</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-val">🌏</div><div class="card-lbl">Vị trí địa lí — Bán cầu Nam, giáp các đại dương lớn, thuận lợi giao lưu kinh tế biển quốc tế</div></div>
+    <div class="card"><div class="card-val">⛏️</div><div class="card-lbl">Tài nguyên — Giàu than đá, quặng sắt, dầu mỏ, lithium · Quỹ đất lớn cho chăn nuôi đại gia súc</div></div>
+    <div class="card"><div class="card-val">🔬</div><div class="card-lbl">Khoa học công nghệ — Trình độ cao, áp dụng công nghệ hiện đại vào sản xuất và dịch vụ</div></div>
+    <div class="card"><div class="card-val">AAA</div><div class="card-lbl">Tín nhiệm quốc gia — Xếp hạng AAA · Môi trường đầu tư ổn định hàng đầu thế giới</div></div>
+  </div>
+  <div class="insight">
+    <span class="insight-tag">💡 Nhận xét</span>
+    <p>Australia hội tụ đủ 3 trụ cột phát triển: <strong>tài nguyên thiên nhiên phong phú</strong>, <strong>vị trí chiến lược</strong> cạnh châu Á — khu vực tăng trưởng nhanh nhất thế giới, và <strong>nền tảng thể chế vững mạnh</strong>. Đây là nền móng tạo ra tăng trưởng bền vững dài hạn.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S2 -->
+<div class="page section" id="s2">
+  <span class="sec-label">Tổng sản phẩm quốc nội</span>
+  <h2 class="sec-title">Quy mô GDP</h2>
+  <table class="dtable">
+    <thead><tr><th>Năm</th><th>GDP (tỉ USD)</th><th>Xếp hạng TG</th><th>Nhóm</th><th>Đánh giá</th></tr></thead>
+    <tbody>
+      <tr><td>2022</td><td>~1.675 tỉ</td><td>Top 15</td><td>G20</td><td><span class="badge b-green">Ổn định</span></td></tr>
+      <tr><td>2023</td><td>~1.700 tỉ</td><td>Top 15</td><td>G20</td><td><span class="badge b-green">Tăng nhẹ</span></td></tr>
+      <tr><td>2024</td><td>~1.750 tỉ</td><td>Top 15</td><td>G20</td><td><span class="badge b-green">Tăng nhẹ</span></td></tr>
+      <tr><td>2025 (dự báo)</td><td>~1.780 tỉ</td><td>Top 15</td><td>G20</td><td><span class="badge b-yellow">Phục hồi</span></td></tr>
+    </tbody>
+  </table>
+  <div class="insight">
+    <span class="insight-tag">💡 Nhận xét</span>
+    <p>Australia là một trong những <strong>nền kinh tế lớn nhất thế giới</strong>, thuộc nhóm G20. Quy mô GDP ~$1.75 nghìn tỉ USD vượt xa so với dân số chỉ ~27 triệu người — phản ánh <strong>năng suất lao động cao</strong> và cơ cấu kinh tế phát triển.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S3 -->
+<div class="page section" id="s3">
+  <span class="sec-label">Động lực tăng trưởng</span>
+  <h2 class="sec-title">Tốc độ Tăng trưởng GDP</h2>
+  <div class="gchart">
+    <div class="gchart-title">Tốc độ tăng trưởng GDP theo năm (%)</div>
+    <div class="gbars" id="growthBars">
+      <div class="gbar-wrap"><span class="gbar-val">3.6%</span><div class="gbar navy" data-h="120" style="height:0"></div><span class="gbar-yr">2022</span></div>
+      <div class="gbar-wrap"><span class="gbar-val">2.1%</span><div class="gbar navy" data-h="70"  style="height:0"></div><span class="gbar-yr">2023</span></div>
+      <div class="gbar-wrap"><span class="gbar-val">1.2%</span><div class="gbar red"  data-h="40"  style="height:0"></div><span class="gbar-yr">2024</span></div>
+      <div class="gbar-wrap"><span class="gbar-val">2.1%</span><div class="gbar dash" data-h="70"  style="height:0"></div><span class="gbar-yr">2025 ▸</span></div>
+      <div class="gbar-wrap"><span class="gbar-val">2.3%</span><div class="gbar dash" data-h="77"  style="height:0"></div><span class="gbar-yr">2026 ▸</span></div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:12px;">▸ = Dự báo IMF &nbsp;|&nbsp; Đỏ = chậm lại &nbsp;|&nbsp; Nét đứt = dự kiến phục hồi</p>
+  </div>
+  <div class="insight">
+    <span class="insight-tag">💡 Nhận xét</span>
+    <p>Tăng trưởng <strong>ổn định, ít bị ảnh hưởng bởi khủng hoảng tài chính toàn cầu</strong> — Australia từng duy trì tăng trưởng liên tục 27 năm không gián đoạn trước COVID, kỷ lục thế giới phát triển. Xu hướng phục hồi 2025–2026 được IMF đánh giá tích cực với mục tiêu ~2.1–2.3%.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S4 -->
+<div class="page section" id="s4">
+  <span class="sec-label">Chuyển dịch cơ cấu kinh tế</span>
+  <h2 class="sec-title">Cơ cấu Kinh tế theo Ngành</h2>
+  <div class="sector-grid">
+    <div class="sector-card">
+      <div class="sector-pct" style="color:var(--navy)">~70%</div>
+      <div class="sector-name">Dịch vụ</div>
+      <div class="sector-desc">Động lực chính. Du lịch, giáo dục quốc tế, tài chính, y tế — tỉ trọng cao nhất và ngày càng tăng</div>
+      <div class="sector-bg">SVC</div>
+    </div>
+    <div class="sector-card">
+      <div class="sector-pct" style="color:var(--red)">~12%</div>
+      <div class="sector-name">Khai khoáng & Công nghiệp</div>
+      <div class="sector-desc">Nhỏ về GDP nhưng chiếm ~70% giá trị xuất khẩu quốc gia. Tập trung khai khoáng và chế biến</div>
+      <div class="sector-bg">IND</div>
+    </div>
+    <div class="sector-card">
+      <div class="sector-pct" style="color:var(--gold)">~3%</div>
+      <div class="sector-name">Nông nghiệp</div>
+      <div class="sector-desc">Tỉ trọng GDP thấp nhưng <strong>giá trị xuất khẩu rất lớn</strong>. Thịt bò, lúa mì, len — vựa lương thực của châu Á</div>
+      <div class="sector-bg">AGR</div>
+    </div>
+    <div class="sector-card">
+      <div class="sector-pct" style="color:#2E8B57">~15%</div>
+      <div class="sector-name">Xây dựng & Hạ tầng</div>
+      <div class="sector-desc">Đầu tư hạ tầng lớn, đặc biệt tại các đô thị ven biển và vùng khai khoáng phía Tây</div>
+      <div class="sector-bg">BLD</div>
+    </div>
+  </div>
+  <div class="barchart">
+    <div class="barchart-title">Tỉ trọng GDP theo ngành (%)</div>
+    <div class="bar-row"><span class="bar-name">🏦 Dịch vụ</span><div class="bar-track"><div class="bar-fill" data-width="90"></div></div><span class="bar-num">~70%</span></div>
+    <div class="bar-row"><span class="bar-name">🏗️ Xây dựng</span><div class="bar-track"><div class="bar-fill" data-width="50"></div></div><span class="bar-num">~15%</span></div>
+    <div class="bar-row"><span class="bar-name">⛏️ Khai khoáng</span><div class="bar-track"><div class="bar-fill gold" data-width="40"></div></div><span class="bar-num">~12%</span></div>
+    <div class="bar-row"><span class="bar-name">🌾 Nông nghiệp</span><div class="bar-track"><div class="bar-fill" data-width="12"></div></div><span class="bar-num">~3%</span></div>
+  </div>
+  <div class="insight">
+    <span class="insight-tag">💡 Nhận xét</span>
+    <p>Cơ cấu kinh tế <strong>hiện đại, dịch vụ chiếm ưu thế</strong> — đặc trưng của nước phát triển. Đáng chú ý: nông nghiệp chỉ ~3% GDP nhưng xuất khẩu rất lớn. Xu hướng chuyển dịch sang <strong>khoáng sản xanh</strong> (lithium, cobalt, đất hiếm) là chiến lược dài hạn quan trọng phục vụ xe điện toàn cầu.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S5 -->
+<div class="page section" id="s5">
+  <span class="sec-label">Địa lý kinh tế</span>
+  <h2 class="sec-title">Phân bố Kinh tế theo Vùng</h2>
+
+  <div class="map-box">
+    <svg class="map-svg" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Australia simplified shape -->
+      <path d="M62 122 Q56 92 72 72 Q92 46 122 41 Q152 36 177 51 Q197 39 222 41 Q257 39 277 56 Q307 53 327 71 Q347 86 352 111 Q362 131 357 156 Q362 176 352 196 Q357 216 347 236 Q337 256 317 266 Q302 281 282 286 Q267 296 247 291 Q227 301 207 296 Q187 306 167 299 Q147 309 127 301 Q107 296 97 281 Q77 271 72 251 Q57 236 57 216 Q47 196 52 176 Q47 156 62 140 Z"
+        fill="rgba(255,255,255,0.1)" stroke="rgba(255,204,0,0.5)" stroke-width="2.5"/>
+      <!-- Tasmania -->
+      <ellipse cx="262" cy="308" rx="18" ry="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,204,0,0.35)" stroke-width="1.5"/>
+      <!-- City dots -->
+      <circle cx="312" cy="224" r="9"  fill="var(--gold)" opacity=".95"/>
+      <circle cx="272" cy="254" r="11" fill="var(--gold)" opacity=".95"/>
+      <circle cx="237" cy="229" r="7"  fill="var(--gold)" opacity=".75"/>
+      <circle cx="102" cy="172" r="9"  fill="var(--red)"  opacity=".95"/>
+      <circle cx="177" cy="112" r="6"  fill="rgba(255,255,255,.6)"/>
+      <!-- Labels -->
+      <text x="320" y="215" fill="white" font-size="10" font-family="Outfit" font-weight="500">Sydney</text>
+      <text x="280" y="245" fill="white" font-size="10" font-family="Outfit" font-weight="500">Melbourne</text>
+      <text x="245" y="221" fill="rgba(255,255,255,.7)" font-size="9" font-family="Outfit">Brisbane</text>
+      <text x="64"  y="163" fill="white" font-size="10" font-family="Outfit" font-weight="500">Perth</text>
+      <text x="185" y="104" fill="rgba(255,255,255,.55)" font-size="9" font-family="Outfit">Darwin</text>
+      <!-- Outback -->
+      <text x="200" y="178" fill="rgba(255,204,0,.28)" font-size="24" font-family="Cormorant Garamond" font-style="italic" text-anchor="middle">Outback</text>
+    </svg>
+    <div class="map-tag" style="top:16px;right:16px">🏙️ Kinh tế tập trung ven biển</div>
+    <div class="map-tag" style="bottom:16px;left:16px">⛏️ Nội địa: khai khoáng & chăn nuôi</div>
+  </div>
+
+  <div class="barchart">
+    <div class="barchart-title">Tỉ trọng GDP theo Bang (%)</div>
+    <div class="bar-row"><span class="bar-name">🏙️ New South Wales</span><div class="bar-track"><div class="bar-fill" data-width="87"></div></div><span class="bar-num">30.8%</span></div>
+    <div class="bar-row"><span class="bar-name">🏛️ Victoria</span><div class="bar-track"><div class="bar-fill" data-width="65"></div></div><span class="bar-num">22.9%</span></div>
+    <div class="bar-row"><span class="bar-name">🌿 Queensland</span><div class="bar-track"><div class="bar-fill" data-width="54"></div></div><span class="bar-num">19.1%</span></div>
+    <div class="bar-row"><span class="bar-name">⛏️ Western Australia</span><div class="bar-track"><div class="bar-fill gold" data-width="46"></div></div><span class="bar-num">16.5%</span></div>
+    <div class="bar-row"><span class="bar-name">📍 Còn lại</span><div class="bar-track"><div class="bar-fill" data-width="30" style="background:rgba(90,106,138,.5)"></div></div><span class="bar-num">10.7%</span></div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <div class="col-title" style="color:var(--navy)">🏙️ Duyên hải phía Đông & Tây Nam</div>
+      <ul>
+        <li>Thành phố lớn: Sydney, Melbourne, Brisbane, Perth</li>
+        <li>Trung tâm tài chính, dịch vụ, giáo dục quốc tế</li>
+        <li>Chiếm ~89% GDP dù diện tích nhỏ</li>
+        <li>Hạ tầng hiện đại, kết nối hàng hải mạnh</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <div class="col-title" style="color:var(--red)">🏜️ Vùng nội địa (Outback)</div>
+      <ul>
+        <li>Chiếm >70% diện tích lãnh thổ, GDP rất thấp</li>
+        <li>Khai khoáng quy mô lớn và chăn nuôi đại gia súc</li>
+        <li>Western Australia: 11% dân số, 16.5% GDP</li>
+        <li>Dân cư thưa thớt, hạ tầng hạn chế</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-tag">💡 Nhận xét</span>
+    <p><strong>Phân bố kinh tế không đồng đều</strong> theo vùng miền — đặc trưng địa lý rõ nét của Australia. Ven biển là trung tâm dịch vụ-tài chính, nội địa là kho tài nguyên chiến lược. Đây vừa là thách thức (bất bình đẳng vùng miền) vừa là cơ hội (tiềm năng khai thác khoáng sản xanh chưa được tận dụng hết).</p>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<section class="conclusion section" id="s6">
+  <h2>Kết luận — Australia là<br><em>Nền kinh tế phát triển hàng đầu thế giới</em></h2>
+  <div class="conc-grid">
+    <div class="conc-item"><span class="conc-icon">💰</span><span class="conc-val">$1.75T</span><span class="conc-lbl">Quy mô GDP · Top 15 · G20</span></div>
+    <div class="conc-item"><span class="conc-icon">👤</span><span class="conc-val">$65.5K</span><span class="conc-lbl">Thu nhập bình quân · Top 10</span></div>
+    <div class="conc-item"><span class="conc-icon">📈</span><span class="conc-val">Ổn định</span><span class="conc-lbl">Tăng trưởng 1–3% · Bền vững</span></div>
+    <div class="conc-item"><span class="conc-icon">🏗️</span><span class="conc-val">~70%</span><span class="conc-lbl">Dịch vụ · Cơ cấu hiện đại</span></div>
+    <div class="conc-item"><span class="conc-icon">🌏</span><span class="conc-val">Ven biển</span><span class="conc-lbl">Phân bố tập trung · Không đều</span></div>
+  </div>
+  <p class="footer-note">Nguồn: IMF World Economic Outlook · World Bank · Reserve Bank of Australia · 2024–2025</p>
+</section>
+<div class="flag-stripe"></div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.bar-fill').forEach(b => {
+          setTimeout(() => { b.style.width = b.dataset.width + '%'; }, 200);
+        });
+        e.target.querySelectorAll('.gbar').forEach(b => {
+          setTimeout(() => { b.style.height = b.dataset.h + 'px'; }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
